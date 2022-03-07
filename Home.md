@@ -1,1 +1,1 @@
-Welcome to the coe-starter-kit wiki!
+Welcome to the CoE Starter Kit wiki!
