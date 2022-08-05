@@ -11,4 +11,5 @@ Once the new branch is created and checked out push changes
 ```
 git push --set-upstream origin NEWBRANCHNAME
 ```
-and create a new PR to run integration tests. Review / merge the PR that was created by the contributor. Fork PRs should be closed without accepting or merging.
+
+Create a new PR to run integration tests. Review / merge the PR that was created by the contributor. Fork PRs should be closed without accepting or merging.
