@@ -10,3 +10,8 @@ To create a Hotfix release use the following steps.
    ```
 1. Make your changes in MY_HOTFIX_BRANCH_NAME
 1. Commit the changes and create a PR from MY_HOTFIX_BRANCH_NAME to Hotfix
+   - Creating a PR into the hotfix branch will kick off validation and automated testing similar to creating a PR into main.
+1. Once the PR checks complete, approve the PR and complete to merge the changes into hotfix
+   - Merging into the hotfix will kick off the deployment to test similar to merging into main
+1. Once the deployment to test has completed and the hotfix has been tested, run the deploy to production pipeline to push the test build to production.
+1. After the deployment to production is complete run the create-release-CoEStarterKit pipeline and select the hotfix branch and set the Hotfix Number
