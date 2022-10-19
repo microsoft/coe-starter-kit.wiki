@@ -5,6 +5,10 @@ In order to validate external contributions a contributor needs to create a new 
 git fetch origin refs/pull/PR_NUMBER/head:NEWBRANCHNAME
 git checkout NEWBRANCHNAME
 ```
+If necessary, you can merge main back into the newly created branch to ensure the branch is up to date
+```
+$ git merge origin/main
+```
 
 Once the new branch is created and checked out push changes 
 
