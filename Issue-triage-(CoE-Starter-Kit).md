@@ -17,6 +17,18 @@ The custom connector needs to be updated after an upgrade to use the connection 
 The default identity provider for setting up a custom connector has changed from Azure Active Directory to Generic Oauth2 and needs to be changed when updating the security tab, see details here:
 https://github.com/microsoft/coe-starter-kit/issues/4808
 
+# Issue upgrading to the latest version
+
+If an upgrade from a version over 3 months ago failed: I'm afraid we cannot assist with upgrade problems of this age / complexity as there are just too many specifics and unknowns of how you got into this state. We recommend upgrading at least every 3 months, see [installing updates](https://docs.microsoft.com/power-platform/guidance/coe/after-setup#installing-upgrades). That is how far back we test as well. 
+
+If all you are using us for is inventory, then we recommend you start from a clean environment. 
+
+If you are using us for more than that, you may need to hire a partner to manually clean up the state of the environment. You can find some via you can find them via [AppSource](https://appsource.microsoft.com/en/marketplace/consulting-services?product=powerapps&src=pa-m&search=coe&page=1)
+
+Some people have cleaned themselves from this state by manually cleaning out errored references listed for example, if they are familiar enough with Power Platform. 
+
+Others have overcome it with a [classic overwrite upgrade](https://github.com/microsoft/coe-starter-kit/issues/5064#issuecomment-1479582662).
+
 # Can't turn on flow with "Attribute 'value' was not found for environment variable 'admin_....'
 
 This means you missed to set an environment variable. You can set the environment variable by opening the CoE Admin Command Center and navigating to the Environment variables screen and updating from there
