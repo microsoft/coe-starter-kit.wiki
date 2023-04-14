@@ -4,6 +4,12 @@ Please check out our documentation:
 
 Below are some frequent questions that are raised on GitHub, and the guidance provided should help you resolve those issues:
 
+# Setup Wizard issues
+
+## Can't open setup wizard: It looks like this app isn't compliant with the latest data loss prevention policies.
+
+We've added the PowerQuery connector with the latest release, so you'll have to update your DLP policy to include that. Note, you can always find our latest required DLP requirements in our documentation: https://learn.microsoft.com/en-us/power-platform/guidance/coe/setup#validate-data-loss-prevention-dlp-policies
+
 # Audit Log issues
 
 ## Audit Log connector not working after upgrade
