@@ -23,24 +23,26 @@ The custom connector needs to be updated after an upgrade to use the connection 
 The default identity provider for setting up a custom connector has changed from Azure Active Directory to Generic Oauth2 and needs to be changed when updating the security tab, see details here:
 https://github.com/microsoft/coe-starter-kit/issues/4808
 
-# Issue upgrading to the latest version
+# Can't turn on flow
 
-If an upgrade from a version over 3 months ago failed: I'm afraid we cannot assist with upgrade problems of this age / complexity as there are just too many specifics and unknowns of how you got into this state. We recommend upgrading at least every 3 months, see [installing updates](https://docs.microsoft.com/power-platform/guidance/coe/after-setup#installing-upgrades). That is how far back we test as well. 
+## ChildFlowNeverPublished error message
 
-If all you are using us for is inventory, then we recommend you start from a clean environment. 
+Many of the flows in the CoE kit call child flows. The parent flow can only be activated (turned on) if all child flows are turned on. If you see an error message stating ChildFlowNeverPublished this means a child flow this flow depends on is not turned on. To find the child flow, look at the solution dependencies of the parent flow you're trying to turn on
+![image](https://user-images.githubusercontent.com/55705669/232722786-70730e91-b135-40d8-a3cb-76a083ffec35.png)
 
-If you are using us for more than that, you may need to hire a partner to manually clean up the state of the environment. You can find some via you can find them via [AppSource](https://appsource.microsoft.com/en/marketplace/consulting-services?product=powerapps&src=pa-m&search=coe&page=1)
+Under required object, look for object type Process and note the display name
+![image](https://user-images.githubusercontent.com/55705669/232723012-a9398517-8688-4908-9152-c583b7c67716.png)
 
-Some people have cleaned themselves from this state by manually cleaning out errored references listed for example, if they are familiar enough with Power Platform. 
+Go back to the solution and check that the flows you noted are on:
+![image](https://user-images.githubusercontent.com/55705669/232723105-9048fc95-b6a2-4e0c-9af6-c8b6fe8894fe.png)
 
-Others have overcome it with a [classic overwrite upgrade](https://github.com/microsoft/coe-starter-kit/issues/5064#issuecomment-1479582662).
 
-# Can't turn on flow with "Attribute 'value' was not found for environment variable 'admin_....'
+## Can't turn on flow with "Attribute 'value' was not found for environment variable 'admin_....'
 
 This means you missed to set an environment variable. You can set the environment variable by opening the CoE Admin Command Center and navigating to the Environment variables screen and updating from there
 <IMG  src="https://user-images.githubusercontent.com/55705669/226319740-42d894f2-65e1-4adb-bd98-073fbdc3182f.png"/>
 
-# Connection issues (can't turn on flow, flow fails to run)
+## Connection issues (can't turn on flow, flow fails to run)
 
 Usually an issue like this - either flow run fails or flow can't be turned on. This can happen when there's different people using the kit, e.g. one imported it, the other one turns on the flows and connection references get mixed up.
 <IMG  src="https://user-images.githubusercontent.com/120015451/207805854-e445554a-699d-425c-9a07-900ae7fd517c.png"  alt="image"/>
@@ -56,4 +58,16 @@ The CoE kit contains flows that run in context of Power Apps (for which a Power 
 ![image](https://user-images.githubusercontent.com/55705669/226404865-802a1abf-648e-4154-8b89-660153c61804.png)
 
 Before the setup wizard, you likely just turned on the flows with your Power Apps license as the above guidance is not enforced today. 
+
+# Issue upgrading to the latest version
+
+If an upgrade from a version over 3 months ago failed: I'm afraid we cannot assist with upgrade problems of this age / complexity as there are just too many specifics and unknowns of how you got into this state. We recommend upgrading at least every 3 months, see [installing updates](https://docs.microsoft.com/power-platform/guidance/coe/after-setup#installing-upgrades). That is how far back we test as well. 
+
+If all you are using us for is inventory, then we recommend you start from a clean environment. 
+
+If you are using us for more than that, you may need to hire a partner to manually clean up the state of the environment. You can find some via you can find them via [AppSource](https://appsource.microsoft.com/en/marketplace/consulting-services?product=powerapps&src=pa-m&search=coe&page=1)
+
+Some people have cleaned themselves from this state by manually cleaning out errored references listed for example, if they are familiar enough with Power Platform. 
+
+Others have overcome it with a [classic overwrite upgrade](https://github.com/microsoft/coe-starter-kit/issues/5064#issuecomment-1479582662).
 
