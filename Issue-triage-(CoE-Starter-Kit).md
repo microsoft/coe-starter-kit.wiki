@@ -50,6 +50,20 @@ Usually an issue like this - either flow run fails or flow can't be turned on. T
 Can you please try going to the Default Solution > Connection references > Filter to the connector that's failing > click on it > make sure they have the user there that you're trying to turn on the flow with
 <IMG  src="https://user-images.githubusercontent.com/89584709/207893255-c7f71693-ce68-44b9-8d2d-0e6c76dec152.png"  alt="image"/>
 
+# Why have apps been marked as [deprecated] and what to do with them?
+
+If you're upgrading to a more recent version of the CoE Starter Kit, you may notice some apps have been marked as [deprecated]
+![image](https://user-images.githubusercontent.com/55705669/234056041-7bdb5002-1282-4f5d-bfea-3a3994f31442.png)
+
+We deprecated some canvas apps and replaced them with model driven apps that use custom pages, as that allowed us to use Creator Kit components for a Fluent UI look and feel and made collaboration on development easier for us. Unfortunately the change from canvas to model-driven apps isn't as seamless as just replacing the app, so here's some actions for you:
+
+**Here's what you need to do:**
+If you are currently using one of the apps that's been marked as deprecated, unshare the deprecated version and re-share the new app with your colleagues.
+
+**Here's what we will do:**
+The deprecated apps were left in the solution so that customers who are using them have time to unshare them and re-share the new version, get familiar with the new version or take a copy of the old version if they want to stick with it.
+There's no need for you to delete the app, we will delete it from the solution in about 3 months but we needed to give customers some time to migrate to the new apps - hence why we didn't just delete them.
+
 # Why is a Power Automate License required?
 
 A Power Automate license has always been required to run the CoE kit. 
