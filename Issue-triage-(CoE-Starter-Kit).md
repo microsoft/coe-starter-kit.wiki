@@ -64,6 +64,15 @@ If you are currently using one of the apps that's been marked as deprecated, uns
 The deprecated apps were left in the solution so that customers who are using them have time to unshare them and re-share the new version, get familiar with the new version or take a copy of the old version if they want to stick with it.
 There's no need for you to delete the app, we will delete it from the solution in about 3 months but we needed to give customers some time to migrate to the new apps - hence why we didn't just delete them.
 
+# Why are some flows still using the Dataverse (legacy) connector when it's been marked for deprecation?
+
+The inventory of certain Power Platform resources is stored in Dataverse tables of the environments they're created from - desktop flows are stored in the Processes table, Chatbots are stored in the Bots table etc etc etc. We use the Dataverse (legacy) connector to loop through all environments in your tenant to get the inventory for those resources.
+
+The modern/latest Dataverse connector has a few limitations - primarily that you can't connect to environments other than the current environment.
+https://learn.microsoft.com/en-us/power-platform/important-changes-coming#microsoft-dataverse-legacy-connector-for-power-automate-flows-will-be-deprecated-and-replaced-with-another-connector
+
+Due to this limitation we are not yet able to shift to the modern/latest connector yet, but we will once that limitation is resolved in the connector. This is tracked under https://github.com/microsoft/coe-starter-kit/issues/2607
+
 # Why is a Power Automate License required?
 
 A Power Automate license has always been required to run the CoE kit. 
