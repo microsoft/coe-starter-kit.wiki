@@ -10,6 +10,10 @@ Below are some frequent questions that are raised on GitHub, and the guidance pr
 
 We've added the PowerQuery connector with the latest release, so you'll have to update your DLP policy to include that. Note, you can always find our latest required DLP requirements in our documentation: https://learn.microsoft.com/en-us/power-platform/guidance/coe/setup#validate-data-loss-prevention-dlp-policies
 
+Here's some other tips:
+- Try activating/deactivating the model-driven app to clear the cache and resolve the DLP conflict
+- Try opening the app via maker.powerautomate.com instead of make.powerapps.com 
+
 # Audit Log issues
 
 ## Audit Log connector not working after upgrade
