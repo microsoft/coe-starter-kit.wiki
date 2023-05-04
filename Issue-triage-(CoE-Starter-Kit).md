@@ -75,7 +75,11 @@ The inventory of certain Power Platform resources is stored in Dataverse tables 
 The modern/latest Dataverse connector has a few limitations - primarily that you can't connect to environments other than the current environment.
 https://learn.microsoft.com/en-us/power-platform/important-changes-coming#microsoft-dataverse-legacy-connector-for-power-automate-flows-will-be-deprecated-and-replaced-with-another-connector
 
-Due to this limitation we are not yet able to shift to the modern/latest connector yet, but we will once that limitation is resolved in the connector. This is tracked under https://github.com/microsoft/coe-starter-kit/issues/2607
+Due to this limitation we are not yet able to shift to the modern/latest connector yet, but we will once that limitation is resolved in the connector. This is part of the Power Automate teams release plan here: https://learn.microsoft.com/en-us/power-platform/release-plan/2023wave1/power-automate/connect-other-environments-dataverse-connector and our work item is tracked under https://github.com/microsoft/coe-starter-kit/issues/2607
+
+If you're wondering why we are not using an HTTP call to the Dataverse API instead:
+- We can't use the HTTP with Azure AD connector with the Dataverse API endpoint as that only supports static base URLs and not dynamic ones - e.g. that means we wouldn't be able to dynamically connect to all environments in the tenant.
+- We can't use the HTTP connector as most customers would not approve the use of basic authentication here, and for any other authentication methods admins would first have to create an Application User in all environments they have before we can query them, which is not feasible for customers with large and growing numbers of environments.
 
 # Why is a Power Automate License required?
 
