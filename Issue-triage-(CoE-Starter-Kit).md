@@ -16,6 +16,16 @@ Here's some other tips:
 
 # Audit Log issues
 
+## I've received an email about truncated results, what does that mean?
+
+The method of collecting audit log events via a custom connector did not implement pagination, and this mail is intended to let you know that you need to continue making these chunks smaller to hopefully be able to cover your tenant usage. 
+
+We have recently launched a new way of [collecting audit log events via an HTTP call](https://learn.microsoft.com/en-us/power-platform/guidance/coe/setup-auditlog-http) which does implement pagination - if you do receive an email about your audit log events being truncated using the custom connector method, we recommend you switch to collecting audit log events via HTTP calls. 
+
+Alternative, we are now also in preview with using the Data Export feature of the product instead of the office audit logs. You can explore this product feature here: [Set up Microsoft Power Platform self-service analytics to export Power Platform inventory and usage data (preview)](https://docs.microsoft.com/power-platform/admin/self-service-analytics)
+
+And read about the CoE Starter Kits integration with it here: [What data source should I use for my Power Platform inventory?](https://learn.microsoft.com/power-platform/guidance/coe/setup#what-data-source-should-i-use-for-my-power-platform-inventory)
+
 ## Audit Log connector not working after upgrade
 
 The custom connector needs to be updated after an upgrade to use the connection again. See detailed walkthrough:
