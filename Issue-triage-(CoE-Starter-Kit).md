@@ -4,6 +4,48 @@ Please check out our documentation:
 
 Below are some frequent questions that are raised on GitHub, and the guidance provided should help you resolve those issues:
 
+# Can't turn on flow
+
+## Invalid Pagination Policy
+
+If you can't turn on the flows in the CoE kit with the following error
+
+_Flow client error returned with status code "BadRequest" and details "{"error":{"code":"InvalidOpenApiFlow","message":"Flow save failed with code 'InvalidPaginationPolicy' and message 'The pagination policy of workflow run action 'List_Ai_Models' of type 'OpenApiConnection' at line '1' and column '3422' is not valid. The value specified for property 'minimumItemsCount' exceeds the maximum allowed. Actual: '100000'. Maximum: '5000'.'."}}"._
+
+This error indicates that you are using an insufficient or trial license.
+Note that we do not support trial licenses for the toolkit due to them having this lower pagination support.
+ 
+See here for the license types: [Performance profiles](https://docs.microsoft.com/power-automate/limits-and-config#performance-profiles)
+And here for pagination limits: [Paginated items](https://docs.microsoft.com/power-automate/limits-and-config#concurrency-looping-and-debatching-limits)
+
+And hence our requirements for licenses as described in our [prerequisites]( https://learn.microsoft.com/power-platform/guidance/coe/setup#what-identity-should-i-install-the-coe-starter-kit-with). 
+
+## ChildFlowNeverPublished error message
+
+Many of the flows in the CoE kit call child flows. The parent flow can only be activated (turned on) if all child flows are turned on. If you see an error message stating ChildFlowNeverPublished this means a child flow this flow depends on is not turned on. To find the child flow, look at the solution dependencies of the parent flow you're trying to turn on
+![image](https://user-images.githubusercontent.com/55705669/232722786-70730e91-b135-40d8-a3cb-76a083ffec35.png)
+
+Under required object, look for object type Process and note the display name
+![image](https://user-images.githubusercontent.com/55705669/232723012-a9398517-8688-4908-9152-c583b7c67716.png)
+
+Go back to the solution and check that the flows you noted are on:
+![image](https://user-images.githubusercontent.com/55705669/232723105-9048fc95-b6a2-4e0c-9af6-c8b6fe8894fe.png)
+
+
+## Can't turn on flow with "Attribute 'value' was not found for environment variable 'admin_....'
+
+This means you missed to set an environment variable. You can set the environment variable by opening the CoE Admin Command Center and navigating to the Environment variables screen and updating from there
+<IMG  src="https://user-images.githubusercontent.com/55705669/226319740-42d894f2-65e1-4adb-bd98-073fbdc3182f.png"/>
+
+## Connection issues (can't turn on flow, flow fails to run)
+
+Usually an issue like this - either flow run fails or flow can't be turned on. This can happen when there's different people using the kit, e.g. one imported it, the other one turns on the flows and connection references get mixed up.
+<IMG  src="https://user-images.githubusercontent.com/120015451/207805854-e445554a-699d-425c-9a07-900ae7fd517c.png"  alt="image"/>
+
+Can you please try going to the Default Solution > Connection references > Filter to the connector that's failing > click on it > make sure they have the user there that you're trying to turn on the flow with
+<IMG  src="https://user-images.githubusercontent.com/89584709/207893255-c7f71693-ce68-44b9-8d2d-0e6c76dec152.png"  alt="image"/>
+
+
 # Setup Wizard issues
 
 ## Can't open setup wizard: It looks like this app isn't compliant with the latest data loss prevention policies.
@@ -36,33 +78,6 @@ The custom connector needs to be updated after an upgrade to use the connection 
 
 The default identity provider for setting up a custom connector has changed from Azure Active Directory to Generic Oauth2 and needs to be changed when updating the security tab, see details here:
 https://github.com/microsoft/coe-starter-kit/issues/4808
-
-# Can't turn on flow
-
-## ChildFlowNeverPublished error message
-
-Many of the flows in the CoE kit call child flows. The parent flow can only be activated (turned on) if all child flows are turned on. If you see an error message stating ChildFlowNeverPublished this means a child flow this flow depends on is not turned on. To find the child flow, look at the solution dependencies of the parent flow you're trying to turn on
-![image](https://user-images.githubusercontent.com/55705669/232722786-70730e91-b135-40d8-a3cb-76a083ffec35.png)
-
-Under required object, look for object type Process and note the display name
-![image](https://user-images.githubusercontent.com/55705669/232723012-a9398517-8688-4908-9152-c583b7c67716.png)
-
-Go back to the solution and check that the flows you noted are on:
-![image](https://user-images.githubusercontent.com/55705669/232723105-9048fc95-b6a2-4e0c-9af6-c8b6fe8894fe.png)
-
-
-## Can't turn on flow with "Attribute 'value' was not found for environment variable 'admin_....'
-
-This means you missed to set an environment variable. You can set the environment variable by opening the CoE Admin Command Center and navigating to the Environment variables screen and updating from there
-<IMG  src="https://user-images.githubusercontent.com/55705669/226319740-42d894f2-65e1-4adb-bd98-073fbdc3182f.png"/>
-
-## Connection issues (can't turn on flow, flow fails to run)
-
-Usually an issue like this - either flow run fails or flow can't be turned on. This can happen when there's different people using the kit, e.g. one imported it, the other one turns on the flows and connection references get mixed up.
-<IMG  src="https://user-images.githubusercontent.com/120015451/207805854-e445554a-699d-425c-9a07-900ae7fd517c.png"  alt="image"/>
-
-Can you please try going to the Default Solution > Connection references > Filter to the connector that's failing > click on it > make sure they have the user there that you're trying to turn on the flow with
-<IMG  src="https://user-images.githubusercontent.com/89584709/207893255-c7f71693-ce68-44b9-8d2d-0e6c76dec152.png"  alt="image"/>
 
 # Why have apps been marked as [deprecated] and what to do with them?
 
