@@ -10,6 +10,7 @@ Please validate that the Azure Key Vault access control is correct using IAM. Us
 ![image](https://github.com/microsoft/coe-starter-kit/assets/89584709/ca0d1074-755e-4fe9-8903-e12a6d94614b)
 
 Change the keyvault to rbac access from access policy:
+
 ![image](https://github.com/microsoft/coe-starter-kit/assets/29215309/66051dd6-da15-43c5-96c2-031078a0171d)
 
 
