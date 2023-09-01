@@ -4,6 +4,15 @@ Please check out our documentation:
 
 Below are some frequent questions that are raised on GitHub, and the guidance provided should help you resolve those issues:
 
+# Can't configure Azure Key Vault secret environment variable
+
+Please validate that the Azure Key Vault access control is correct using IAM. User needs to be in Key Vault Secret User role explicitly to read, and in the Key Vault Contributor Role to update.
+![image](https://github.com/microsoft/coe-starter-kit/assets/89584709/ca0d1074-755e-4fe9-8903-e12a6d94614b)
+
+Change the keyvault to rbac access from access policy:
+![image](https://github.com/microsoft/coe-starter-kit/assets/29215309/66051dd6-da15-43c5-96c2-031078a0171d)
+
+
 # Can't turn on flow
 
 ## Invalid Pagination Policy
