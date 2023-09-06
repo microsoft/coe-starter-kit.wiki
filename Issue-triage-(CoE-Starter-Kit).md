@@ -78,16 +78,10 @@ Alternative, we are now also in preview with using the Data Export feature of th
 
 And read about the CoE Starter Kits integration with it here: [What data source should I use for my Power Platform inventory?](https://learn.microsoft.com/power-platform/guidance/coe/setup#what-data-source-should-i-use-for-my-power-platform-inventory)
 
-## Audit Log connector not working after upgrade
+## Audit Log HTTP call fails due to authentication
 
-The custom connector needs to be updated after an upgrade to use the connection again. See detailed walkthrough:
-- https://github.com/microsoft/coe-starter-kit/issues/1424 
-- https://github.com/microsoft/coe-starter-kit/issues/4961
-
-## Audit Log connector authentication failed 
-
-The default identity provider for setting up a custom connector has changed from Azure Active Directory to Generic Oauth2 and needs to be changed when updating the security tab, see details here:
-https://github.com/microsoft/coe-starter-kit/issues/4808
+Make sure you've changed the App Registration permission from Delegated to Application. Verify that:
+<IMG  src="https://user-images.githubusercontent.com/89584709/251290696-d49db08b-2963-4a44-9384-099e2a3ca23c.png"  alt="image"/>
 
 # Why have apps been marked as [deprecated] and what to do with them?
 
