@@ -13,6 +13,30 @@ Change the keyvault to rbac access from access policy:
 
 ![image](https://github.com/microsoft/coe-starter-kit/assets/29215309/66051dd6-da15-43c5-96c2-031078a0171d)
 
+# Admin | Sync Template v3 (Connection Identities) fails
+
+If you have a large number of connection identities, this flow can fail due to content throughput limitations in cloud flows:
+![image](https://github.com/microsoft/coe-starter-kit/assets/55705669/f9a58919-d399-433d-b57e-e44de50a079f)
+
+The CoE kit is built on top of the product, and as such bound to platform limitations. 
+This failure is due to a limitation on the amount of data connectors can bring back, which unfortunately, you have exceeded. 
+Note also that deleting individual flows and apps will not delete the connections they use, so they do pile up over time and deleting objects does not 
+
+We cannot fix that, nor can we safely create a script which will reliably connections safely for all tenants that will work over time. 
+
+Here are some things you can do to address:
+1. Manually use powershell to [explore](https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/get-adminpowerappconnection?view=pa-ps-latest) and [delete](https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/remove-adminpowerappconnection?view=pa-ps-latest) unused or errored connections. That technology does not have this same size limitation.
+2. Contact [product support](https://learn.microsoft.com/power-platform/admin/get-help-support) to have them help you clean up old connections
+
+# Solution import failed due to dependency issue
+
+If the import of the Core components solution failed with an error like below, it means you have not installed in the [Creator Kit](https://aka.ms/creatorkit) solution in the environment. 
+![image](https://github.com/microsoft/coe-starter-kit/assets/55705669/9074ed63-3666-4ba8-b92e-4d984649dc41)
+
+If the import of the Governance components solution fails with an issue like the below, it means you have not initiated [Flow Approvals](https://learn.microsoft.com/en-us/power-platform/guidance/coe/before-setup-gov#initialize-flow-approval-tables-in-your-environment) in the environment
+![image](https://github.com/microsoft/coe-starter-kit/assets/55705669/71fca802-4f5c-49e9-bb7a-373b1bf4c647)
+
+If the import of the Core components solution fails due to a dependency on the Office 365 Management API connector, please follow these steps: https://github.com/microsoft/coe-starter-kit/issues/6018
 
 # Can't turn on flow
 
